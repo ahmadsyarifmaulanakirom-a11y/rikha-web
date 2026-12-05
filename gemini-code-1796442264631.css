@@ -1,0 +1,25 @@
+body {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.font-quran {
+  font-family: 'Amiri', serif;
+}
+
+/* Custom Scrollbar untuk Daftar Surah */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d6cfc0;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #b8af9c;
+}

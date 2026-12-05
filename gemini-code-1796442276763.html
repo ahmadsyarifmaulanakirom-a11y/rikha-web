@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هِمَّةٌ قُرْآنِيَّةٌ - مكتبة القرآن الكريم</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#f4f1ea] text-[#2c332e] antialiased selection:bg-[#1b4332] selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-[#183a2d] text-white px-6 md:px-10 py-3.5 flex items-center justify-between border-b border-[#255240]">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[#245240] border border-[#356d57] flex items-center justify-center text-emerald-200 shadow-inner">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-quran text-xl font-bold tracking-wide text-white leading-none">هِمَّةٌ قُرْآنِيَّةٌ</h1>
+        <p class="text-[11px] text-emerald-200/80 mt-1">رِحْلَةٌ مَعَ الْقُرْآنِ وَمَعَانِيهِ</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 bg-[#234e3d] border border-[#346c56] px-4 py-1.5 rounded-full text-xs text-emerald-100">
+      <span>✦</span>
+      <span>مساحة للتدبّر والتعلّم</span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-[1440px] mx-auto px-6 md:px-10 pt-8 pb-6 relative">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="hidden md:block w-44"></div>
+      <div class="text-center">
+        <p class="text-xs font-semibold text-[#8c6d3f] tracking-wide mb-1">مَكْتَبَةُ الْقُرْآنِ الْكَرِيمِ</p>
+        <h2 class="font-quran text-3xl md:text-[40px] font-bold text-[#183a2d] leading-tight">اقرأ، وتدبّر، وارتقِ بِهِمَّتِكَ</h2>
+        <p class="text-xs md:text-sm text-stone-500 mt-2">واجهة قراءة تجريبية مهيّأة لإضافة المصادر القرآنية الموثوقة.</p>
+      </div>
+      <div>
+        <span class="inline-block bg-[#e6e2d6] text-stone-600 text-[11px] font-medium px-3.5 py-1.5 rounded-full border border-stone-300/70">
+          نسخة توضيحية للمحتوى
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 3-Column Layout -->
+  <main class="max-w-[1440px] mx-auto px-4 md:px-10 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- Right Sidebar: فهرس السور (3 Columns) -->
+    <aside class="lg:col-span-3 bg-[#fbfaf7] rounded-2xl p-4 shadow-sm border border-[#e5e0d5]">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-sm text-[#183a2d]">فهرس السور</h3>
+        <span class="text-stone-400 text-xs">☰</span>
+      </div>
+
+      <!-- Search Box -->
+      <div class="relative mb-3">
+        <input 
+          id="surah-search"
+          type="text" 
+          placeholder="ابحث عن سورة..." 
+          class="w-full bg-[#f2efe8] border border-[#e2ddd0] rounded-xl py-2 pr-9 pl-3 text-xs text-stone-700 placeholder:text-stone-400 focus:outline-none focus:border-[#183a2d]"
+        />
+        <svg class="w-4 h-4 text-stone-400 absolute right-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+        </svg>
+      </div>
+
+      <!-- Surah List Container -->
+      <div id="surah-list" class="space-y-2 max-h-[620px] overflow-y-auto pl-1 custom-scrollbar">
+        <!-- Rendered by app.js -->
+      </div>
+    </aside>
+
+    <!-- Center Workspace: المصحف والتفسير (6 Columns) -->
+    <section class="lg:col-span-6 space-y-4">
+      
+      <!-- Top Control Toolbar -->
+      <div class="bg-[#fbfaf7] rounded-2xl px-5 py-3.5 shadow-sm border border-[#e5e0d5] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[#eef3f0] text-[#183a2d] flex items-center justify-center text-sm font-bold">📖</div>
+          <div>
+            <h3 class="font-bold text-sm text-[#183a2d]">المصحف والتفسير</h3>
+            <p class="text-[11px] text-stone-400">عرض تجريبي للواجهة</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Riwayah Selector -->
+          <div class="flex items-center gap-1.5 bg-[#f4f1ea] border border-[#e2ddd0] rounded-xl px-3 py-1.5">
+            <span class="text-[11px] text-stone-500">القراءة:</span>
+            <select id="riwayah-select" class="bg-transparent text-xs font-semibold text-[#183a2d] focus:outline-none cursor-pointer">
+              <option value="قالون عن نافع">قالون عن نافع</option>
+              <option value="حفص عن عاصم">حفص عن عاصم</option>
+              <option value="ورش عن نافع">ورش عن نافع</option>
+              <option value="الدوري عن أبي عمرو">الدوري عن أبي عمرو</option>
+            </select>
+          </div>
+
+          <!-- Font Size Controls -->
+          <div class="flex items-center bg-[#f4f1ea] border border-[#e2ddd0] rounded-xl overflow-hidden">
+            <button id="font-dec" class="px-2.5 py-1 text-sm font-bold text-stone-600 hover:bg-[#e7e2d6] transition">−</button>
+            <span id="font-size-val" class="px-2.5 text-xs font-semibold text-[#183a2d]">28</span>
+            <button id="font-inc" class="px-2.5 py-1 text-sm font-bold text-stone-600 hover:bg-[#e7e2d6] transition">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Surah Green Header Banner -->
+      <div class="bg-gradient-to-b from-[#1d4636] to-[#163629] text-white rounded-2xl p-6 text-center shadow-sm relative overflow-hidden border border-[#285a46]">
+        <span class="absolute right-5 top-1/2 -translate-y-1/2 text-emerald-400/30 text-lg">✦</span>
+        <span class="absolute left-5 top-1/2 -translate-y-1/2 text-emerald-400/30 text-lg">✦</span>
+        <p class="font-quran text-base text-[#e0c895] mb-1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <h2 id="banner-surah-name" class="font-quran text-3xl font-bold tracking-wide my-1">سورة الفاتحة</h2>
+        <p id="banner-surah-meta" class="text-[11px] text-emerald-200/80">السورة 1 · 7 آيات · عرض تجريبي</p>
+      </div>
+
+      <!-- Notice Banner -->
+      <div class="bg-[#f8f5ec] border border-[#e6dec8] rounded-xl px-4 py-2.5 flex items-center gap-2.5 text-[11px] text-stone-600">
+        <span class="w-4 h-4 rounded-full border border-amber-600/50 text-amber-700 flex items-center justify-center text-[10px] shrink-0">!</span>
+        <p>المحتوى أدناه عنصر نائب، وليس نصّ آية أو ترجمة أو تفسيرًا. يلزم ربط مصادر معتمدة ومرخّصة قبل نشر النصوص.</p>
+      </div>
+
+      <!-- Main Ayah Reading Card -->
+      <div class="bg-[#fbfaf7] rounded-2xl p-6 shadow-sm border border-[#e5e0d5] space-y-6">
+        <!-- Card Top Meta -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span id="ayah-badge-num" class="w-6 h-6 rounded-md bg-[#eef3f0] border border-[#d4e0d9] text-[#183a2d] text-xs font-bold flex items-center justify-center">1</span>
+            <span id="ayah-badge-label" class="text-xs font-bold text-[#183a2d]">الآية 1</span>
+          </div>
+          <span class="bg-[#f3efe4] text-[#8c6d3f] border border-[#e5dcc5] text-[11px] px-3 py-0.5 rounded-full">
+            موضع نصّ تجريبي
+          </span>
+        </div>
+
+        <!-- Ayah Display Box -->
+        <div class="bg-white border border-[#ece7dc] rounded-2xl p-8 text-center min-h-[210px] flex flex-col items-center justify-center space-y-3">
+          <p id="ayah-main-text" class="font-quran text-[#183a2d] font-bold leading-relaxed" style="font-size: 28px;">
+            موضع نصّ الآية القرآنية المعتمدة
+          </p>
+          <p id="ayah-sub-text" class="font-quran text-stone-500 text-lg leading-relaxed">
+            يُعرض هنا النصّ العربي بعد ربط مصدر المصحف والتحقّق من رواية قالون عن نافع.
+          </p>
+        </div>
+
+        <!-- Translation Box -->
+        <div class="bg-[#f7f5ef] border border-[#e8e3d7] rounded-xl p-4">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-[#183a2d] mb-1.5">
+            <span>文A</span>
+            <span>الترجمة</span>
+          </div>
+          <p class="text-xs text-stone-500 leading-relaxed">
+            موضع ترجمة معتمدة للآية المختارة. لا تُعرض ترجمة غير موثّقة في هذه النسخة التوضيحية.
+          </p>
+        </div>
+
+        <!-- Bottom Ayah Navigation -->
+        <div class="flex items-center justify-between pt-2 border-t border-[#ece7dc]">
+          <button id="prev-ayah" class="px-4 py-2 rounded-xl bg-[#f3f0e8] hover:bg-[#e8e3d6] text-xs font-medium text-stone-600 transition disabled:opacity-40">
+            ‹ الآية السابقة
+          </button>
+
+          <div class="flex items-center gap-2 text-xs text-stone-500">
+            <span>انتقل إلى آية</span>
+            <select id="ayah-jump-select" class="bg-white border border-[#dcd6c8] rounded-lg px-2.5 py-1 font-semibold text-[#183a2d] focus:outline-none">
+              <!-- Populated by app.js -->
+            </select>
+          </div>
+
+          <button id="next-ayah" class="px-4 py-2 rounded-xl bg-[#183a2d] hover:bg-[#235240] text-xs font-medium text-white transition disabled:opacity-40">
+            الآية التالية ›
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Left Sidebar: التفسير ودليل التجويد (3 Columns) -->
+    <aside class="lg:col-span-3 space-y-4">
+      
+      <!-- Tafsir Card -->
+      <div class="bg-[#fbfaf7] rounded-2xl p-4 shadow-sm border border-[#e5e0d5] space-y-3">
+        <div class="flex items-center gap-2 text-[#183a2d]">
+          <span class="text-sm">📚</span>
+          <h3 class="font-bold text-sm">التفسير والمعاني</h3>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-stone-400 mb-1">اختر كتاب التفسير</label>
+          <select id="tafsir-select" class="w-full bg-[#f2efe8] border border-[#e2ddd0] rounded-xl px-3 py-2 text-xs font-medium text-stone-700 focus:outline-none focus:border-[#183a2d]">
+            <option value="تفسير ابن كثير">تفسير ابن كثير</option>
+            <option value="تفسير الطبري">تفسير الطبري</option>
+            <option value="تفسير القرطبي">تفسير القرطبي</option>
+            <option value="تفسير البغوي">تفسير البغوي</option>
+            <option value="تفسير السعدي">تفسير السعدي</option>
+            <option value="تفسير الجلالين">تفسير الجلالين</option>
+          </select>
+        </div>
+
+        <div class="bg-white border border-[#ece7dc] rounded-xl p-4 space-y-2">
+          <h4 id="tafsir-book-title" class="font-bold text-xs text-[#183a2d]">تفسير ابن كثير</h4>
+          <p class="text-[11px] text-stone-500 leading-relaxed">
+            موضع نصّ التفسير للآية المختارة. لم يُضَف أي اقتباس من الكتاب بعد؛ يُرجى ربط طبعة محقّقة ومصرّح باستخدامها.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tajweed Legend Card -->
+      <div class="bg-[#fbfaf7] rounded-2xl p-4 shadow-sm border border-[#e5e0d5] space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-[#183a2d]">
+            <span class="text-sm">🎨</span>
+            <h3 class="font-bold text-sm">دليل ألوان التجويد</h3>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-stone-600 pb-2 border-b border-[#ece7dc]">
+          <span>إظهار دليل التجويد</span>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="tajweed-toggle" type="checkbox" checked class="sr-only peer">
+            <div class="w-9 h-5 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-4 after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#183a2d]"></div>
+          </label>
+        </div>
+
+        <ul id="tajweed-list" class="space-y-2.5 text-xs text-stone-700 transition-opacity duration-200">
+          <li class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#c94a4a]"></span>
+            <span>المدود</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#2f855a]"></span>
+            <span>الغنّة</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#d69e2e]"></span>
+            <span>الإخفاء</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#3182ce]"></span>
+            <span>القلقلة</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#805ad5]"></span>
+            <span>الإدغام</span>
+          </li>
+        </ul>
+
+        <p class="text-[10px] text-stone-400 bg-[#f4f1ea] p-2.5 rounded-lg leading-relaxed">
+          الألوان دليل واجهة فقط؛ لا توجد علامات تجويد مطبّقة على نصّ قرآني في هذه النسخة.
+        </p>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#e2ddd0] py-5 text-center text-[11px] text-stone-500">
+    هِمَّةٌ قُرْآنِيَّةٌ · نموذج واجهة قابل للتطوير بمصادر موثوقة ومرخّصة
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
