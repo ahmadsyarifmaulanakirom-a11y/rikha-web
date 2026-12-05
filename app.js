@@ -1,141 +1,273 @@
-const surahs = [
-  { id: 1, name: "سورة الفاتحة", ayahs: 7 },
-  { id: 2, name: "سورة البقرة", ayahs: 286 },
-  { id: 3, name: "سورة آل عمران", ayahs: 200 },
-  { id: 4, name: "سورة النساء", ayahs: 176 },
-  { id: 5, name: "سورة المائدة", ayahs: 120 },
-  { id: 6, name: "سورة الأنعام", ayahs: 165 },
-  { id: 7, name: "سورة الأعراف", ayahs: 206 },
-  { id: 8, name: "سورة الأنفال", ayahs: 75 },
-  { id: 9, name: "سورة التوبة", ayahs: 129 },
-  { id: 10, name: "سورة يونس", ayahs: 109 }
-];
 
-let state = {
-  selectedSurah: surahs[0],
+// ==========================================
+// HAQU - HIMMAH QUR'ANI
+// Quran data: AlQuran Cloud API
+// ==========================================
+
+const API = "https://api.alquran.cloud/v1";
+
+const state = {
+  surahs: [],
+  selectedSurah: 1,
   currentAyah: 1,
   fontSize: 28,
-  riwayah: "قالون عن نافع",
-  tafsirBook: "تفسير ابن كثير"
+  ayahs: [],
+  translations: []
 };
 
-const surahListEl = document.getElementById("surah-list");
-const searchInputEl = document.getElementById("surah-search");
-const ayahJumpSelectEl = document.getElementById("ayah-jump-select");
+const $ = (id) => document.getElementById(id);
 
+const surahListEl = $("surah-list");
+const searchInputEl = $("surah-search");
+const ayahJumpSelectEl = $("ayah-jump-select");
+
+// Ambil data dari API
+async function fetchAPI(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Gagal mengambil data: ${response.status}`);
+  }
+
+  const result = await response.json();
+
+  if (result.code !== 200) {
+    throw new Error(result.status || "API tidak memberikan data");
+  }
+
+  return result.data;
+}
+
+// Memuat seluruh 114 surah
+async function loadSurahs() {
+  surahListEl.innerHTML =
+    '<p class="text-xs text-stone-500">Memuat daftar surah...</p>';
+
+  try {
+    state.surahs = await fetchAPI(`${API}/surah`);
+    renderSurahList();
+    await loadSurah(1);
+  } catch (error) {
+    surahListEl.innerHTML =
+      '<p class="text-xs text-red-600">Gagal memuat surah. Periksa koneksi internet.</p>';
+    console.error(error);
+  }
+}
+
+// Menampilkan daftar surah
 function renderSurahList(filterText = "") {
   surahListEl.innerHTML = "";
-  const filtered = surahs.filter(s => s.name.includes(filterText.trim()));
 
-  filtered.forEach(surah => {
-    const isActive = surah.id === state.selectedSurah.id;
-    const btn = document.createElement("button");
-    btn.className = `w-full flex items-center justify-between p-3 rounded-xl border text-right transition ${
-      isActive
-        ? "bg-[#e9f0ec] border-[#2d6a4f]/40 shadow-xs"
-        : "bg-white hover:bg-[#f4f1ea] border-[#ece7dc]"
-    }`;
+  const keyword = filterText.trim().toLowerCase();
 
-    btn.innerHTML = `
-      <div class="flex items-center gap-3">
-        <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center ${
-          isActive ? "bg-[#183a2d] text-white" : "bg-[#f2efe8] text-stone-600"
-        }">${surah.id}</span>
-        <div>
-          <p class="font-bold text-xs ${isActive ? "text-[#183a2d]" : "text-stone-700"}">${surah.name}</p>
-          <p class="text-[10px] text-stone-400 mt-0.5">${surah.ayahs} آيات · فهرس توضيحي</p>
-        </div>
-      </div>
-      <span class="text-stone-400 text-xs">‹</span>
-    `;
+  const filtered = state.surahs.filter((surah) =>
+    surah.englishName.toLowerCase().includes(keyword) ||
+    surah.name.includes(filterText.trim()) ||
+    String(surah.number).includes(keyword) ||
+    surah.englishNameTranslation.toLowerCase().includes(keyword)
+  );
 
-    btn.onclick = () => {
-      state.selectedSurah = surah;
-      state.currentAyah = 1;
-      updateUI();
-    };
+  filtered.forEach((surah) => {
+    const active = surah.number === state.selectedSurah;
 
-    surahListEl.appendChild(btn);
+    const button = document.createElement("button");
+
+    button.className =
+      `w-full flex items-center justify-between p-3 rounded-xl border text-right transition ${
+        active
+          ? "bg-[#e9f0ec] border-[#2d6a4f]/40 shadow-sm"
+          : "bg-white hover:bg-[#f4f1ea] border-[#ece7dc]"
+      }`;
+
+    const left = document.createElement("div");
+    left.className = "flex items-center gap-3";
+
+    const number = document.createElement("span");
+    number.className =
+      `w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center ${
+        active
+          ? "bg-[#183a2d] text-white"
+          : "bg-[#f2efe8] text-stone-600"
+      }`;
+    number.textContent = surah.number;
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("p");
+    name.className =
+      `font-bold text-xs ${active ? "text-[#183a2d]" : "text-stone-700"}`;
+    name.textContent = surah.name;
+
+    const detail = document.createElement("p");
+    detail.className = "text-[10px] text-stone-400 mt-0.5";
+    detail.textContent =
+      `${surah.englishName} · ${surah.numberOfAyahs} ayat`;
+
+    info.append(name, detail);
+    left.append(number, info);
+    button.append(left);
+
+    button.addEventListener("click", () => {
+      loadSurah(surah.number);
+    });
+
+    surahListEl.appendChild(button);
   });
-}
 
-function updateUI() {
-  renderSurahList(searchInputEl.value);
-
-  // Update Banner
-  document.getElementById("banner-surah-name").textContent = state.selectedSurah.name;
-  document.getElementById("banner-surah-meta").textContent =
-    `السورة ${state.selectedSurah.id} · ${state.selectedSurah.ayahs} آيات · عرض تجريبي`;
-
-  // Update Ayah Header & Placeholder Content
-  document.getElementById("ayah-badge-num").textContent = state.currentAyah;
-  document.getElementById("ayah-badge-label").textContent = `الآية ${state.currentAyah}`;
-  document.getElementById("ayah-sub-text").textContent =
-    `يُعرض هنا النصّ العربي بعد ربط مصدر المصحف والتحقّق من رواية ${state.riwayah}.`;
-
-  // Update Jump Dropdown
-  ayahJumpSelectEl.innerHTML = "";
-  for (let i = 1; i <= state.selectedSurah.ayahs; i++) {
-    const opt = document.createElement("option");
-    opt.value = i;
-    opt.textContent = i;
-    if (i === state.currentAyah) opt.selected = true;
-    ayahJumpSelectEl.appendChild(opt);
+  if (filtered.length === 0) {
+    surahListEl.innerHTML =
+      '<p class="text-xs text-stone-500">Surah tidak ditemukan.</p>';
   }
-
-  // Update Prev/Next Buttons
-  document.getElementById("prev-ayah").disabled = state.currentAyah <= 1;
-  document.getElementById("next-ayah").disabled = state.currentAyah >= state.selectedSurah.ayahs;
 }
 
-// Event Listeners
-searchInputEl.addEventListener("input", (e) => renderSurahList(e.target.value));
+// Memuat satu surah: Arab + terjemahan Indonesia
+async function loadSurah(surahNumber) {
+  state.selectedSurah = surahNumber;
+  state.currentAyah = 1;
 
-document.getElementById("riwayah-select").addEventListener("change", (e) => {
-  state.riwayah = e.target.value;
-  updateUI();
+  $("ayah-main-text").textContent = "Memuat ayat...";
+  $("ayah-translation").textContent = "Memuat terjemahan...";
+
+  try {
+    const editions = await fetchAPI(
+      `${API}/surah/${surahNumber}/editions/quran-uthmani,id.indonesian`
+    );
+
+    const arabicData = editions[0];
+    const translationData = editions[1];
+
+    state.ayahs = arabicData.ayahs;
+    state.translations = translationData.ayahs;
+
+    renderSurahList(searchInputEl.value);
+    updateSurahBanner();
+    renderAyah();
+  } catch (error) {
+    $("ayah-main-text").textContent =
+      "Gagal memuat ayat. Silakan coba kembali.";
+    $("ayah-translation").textContent =
+      "Terjemahan belum dapat dimuat.";
+
+    console.error(error);
+  }
+}
+
+// Informasi surah pada banner
+function updateSurahBanner() {
+  const surah = state.surahs.find(
+    (item) => item.number === state.selectedSurah
+  );
+
+  if (!surah) return;
+
+  $("banner-surah-name").textContent = surah.name;
+
+  $("banner-surah-meta").textContent =
+    `Surah ${surah.number} · ${surah.numberOfAyahs} ayat · ${surah.revelationType}`;
+}
+
+// Menampilkan ayat yang dipilih
+function renderAyah() {
+  const index = state.currentAyah - 1;
+
+  const ayah = state.ayahs[index];
+  const translation = state.translations[index];
+
+  if (!ayah || !translation) return;
+
+  $("ayah-main-text").textContent = ayah.text;
+  $("ayah-main-text").style.fontSize = `${state.fontSize}px`;
+
+  $("ayah-sub-text").textContent =
+    `Nomor ayat ${state.currentAyah}`;
+
+  $("ayah-translation").textContent = translation.text;
+
+  $("ayah-badge-num").textContent = state.currentAyah;
+  $("ayah-badge-label").textContent =
+    `Ayat ${state.currentAyah}`;
+
+  // Pilihan nomor ayat
+  ayahJumpSelectEl.innerHTML = "";
+
+  state.ayahs.forEach((item, index) => {
+    const option = document.createElement("option");
+    option.value = index + 1;
+    option.textContent = index + 1;
+
+    if (index + 1 === state.currentAyah) {
+      option.selected = true;
+    }
+
+    ayahJumpSelectEl.appendChild(option);
+  });
+
+  $("prev-ayah").disabled = state.currentAyah <= 1;
+  $("next-ayah").disabled =
+    state.currentAyah >= state.ayahs.length;
+}
+
+// Pencarian surah
+searchInputEl.addEventListener("input", (event) => {
+  renderSurahList(event.target.value);
 });
 
-document.getElementById("tafsir-select").addEventListener("change", (e) => {
-  state.tafsirBook = e.target.value;
-  document.getElementById("tafsir-book-title").textContent = state.tafsirBook;
-});
-
-document.getElementById("font-inc").addEventListener("click", () => {
-  state.fontSize = Math.min(44, state.fontSize + 2);
-  document.getElementById("ayah-main-text").style.fontSize = `${state.fontSize}px`;
-  document.getElementById("font-size-val").textContent = state.fontSize;
-});
-
-document.getElementById("font-dec").addEventListener("click", () => {
-  state.fontSize = Math.max(20, state.fontSize - 2);
-  document.getElementById("ayah-main-text").style.fontSize = `${state.fontSize}px`;
-  document.getElementById("font-size-val").textContent = state.fontSize;
-});
-
-document.getElementById("prev-ayah").addEventListener("click", () => {
+// Pindah ke ayat sebelumnya
+$("prev-ayah").addEventListener("click", () => {
   if (state.currentAyah > 1) {
     state.currentAyah--;
-    updateUI();
+    renderAyah();
   }
 });
 
-document.getElementById("next-ayah").addEventListener("click", () => {
-  if (state.currentAyah < state.selectedSurah.ayahs) {
+// Pindah ke ayat berikutnya
+$("next-ayah").addEventListener("click", () => {
+  if (state.currentAyah < state.ayahs.length) {
     state.currentAyah++;
-    updateUI();
+    renderAyah();
   }
 });
 
-ayahJumpSelectEl.addEventListener("change", (e) => {
-  state.currentAyah = parseInt(e.target.value, 10);
-  updateUI();
+// Lompat ke nomor ayat
+ayahJumpSelectEl.addEventListener("change", (event) => {
+  state.currentAyah = Number(event.target.value);
+  renderAyah();
 });
 
-document.getElementById("tajweed-toggle").addEventListener("change", (e) => {
-  const list = document.getElementById("tajweed-list");
-  list.style.opacity = e.target.checked ? "1" : "0.35";
+// Memperbesar tulisan Arab
+$("font-inc").addEventListener("click", () => {
+  state.fontSize = Math.min(50, state.fontSize + 2);
+  $("font-size-val").textContent = state.fontSize;
+  $("ayah-main-text").style.fontSize = `${state.fontSize}px`;
 });
 
-// Initialize
-updateUI();
+// Memperkecil tulisan Arab
+$("font-dec").addEventListener("click", () => {
+  state.fontSize = Math.max(20, state.fontSize - 2);
+  $("font-size-val").textContent = state.fontSize;
+  $("ayah-main-text").style.fontSize = `${state.fontSize}px`;
+});
+
+// Pilihan tafsir: belum terhubung ke sumber kitab
+$("tafsir-select").addEventListener("change", (event) => {
+  state.tafsirBook = event.target.value;
+  $("tafsir-book-title").textContent = state.tafsirBook;
+});
+
+// Toggle panduan tajwid
+$("tajweed-toggle").addEventListener("change", (event) => {
+  $("tajweed-list").style.opacity =
+    event.target.checked ? "1" : "0.35";
+});
+
+// Pilihan qiraat belum mengubah teks bacaan.
+// Jangan menganggap pilihan ini sebagai validasi riwayat.
+$("riwayah-select").addEventListener("change", (event) => {
+  console.info(
+    "Pilihan riwayat:", event.target.value,
+    "- teks API yang ditampilkan masih edisi Utsmani."
+  );
+});
+
+// Jalankan aplikasi
+loadSurahs();
