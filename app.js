@@ -371,7 +371,7 @@ result.data.words.forEach(word => {
   }
 
   lines[word.line_number].push(
-    word.text_uthmani
+    word.text_uthmani_tajweed
   );
 });
 
