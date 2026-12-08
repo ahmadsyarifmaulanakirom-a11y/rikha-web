@@ -218,3 +218,35 @@
   vertical-align: middle;
   box-shadow: inset 0 0 0 2px #d8c58c;
 }
+
+/* ORNAMEN BUNGA MEDALI AYAT */
+
+#mushaf-content .ayah-number {
+  position: relative;
+  border: 3px double #168bb5;
+  outline: 1px solid #d8c58c;
+  outline-offset: 2px;
+  background: radial-gradient(circle, #fffdf4 55%, #e6f5f8 100%);
+  color: #183a2d;
+  box-shadow:
+    inset 0 0 0 2px #d8c58c,
+    0 0 4px rgba(22, 139, 181, 0.2);
+}
+
+#mushaf-content .ayah-number::before {
+  content: "✿";
+  position: absolute;
+  top: -12px;
+  right: -9px;
+  color: #168bb5;
+  font-size: 11px;
+}
+
+#mushaf-content .ayah-number::after {
+  content: "✿";
+  position: absolute;
+  bottom: -12px;
+  left: -9px;
+  color: #168bb5;
+  font-size: 11px;
+}
