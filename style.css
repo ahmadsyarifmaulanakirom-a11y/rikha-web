@@ -128,3 +128,20 @@
   line-height: 2.5 !important;
   margin-bottom: 10px;
 }
+
+/* ORNAMEN SUDUT MUSHAF */
+
+#mushaf-content {
+  background-image:
+    radial-gradient(circle at top left, #d8bd78 3px, transparent 4px),
+    radial-gradient(circle at top right, #d8bd78 3px, transparent 4px),
+    radial-gradient(circle at bottom left, #d8bd78 3px, transparent 4px),
+    radial-gradient(circle at bottom right, #d8bd78 3px, transparent 4px);
+  background-size: 35px 35px;
+  background-repeat: no-repeat;
+}
+
+/* Garis pemisah dekoratif */
+#mushaf-content > div {
+  border-bottom: 1px dotted #d8c797;
+}
