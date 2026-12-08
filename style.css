@@ -66,3 +66,15 @@
 #mushaf-content .custom-alef-maksora {
   color: #800080;
 }
+
+/* FONT ARAB MUSHAF */
+
+#mushaf-content {
+  font-family: "Amiri Quran", "Amiri", serif;
+}
+
+#mushaf-content > div {
+  font-size: 30px !important;
+  line-height: 2.4 !important;
+  text-align: center !important;
+}
