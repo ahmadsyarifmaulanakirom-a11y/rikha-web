@@ -379,5 +379,27 @@ async function loadMushafPage(page = 1) {
     console.error(error);
   }
 }
+
+// Navigasi halaman mushaf
+$("mushaf-prev").addEventListener("click", () => {
+  if (mushafCurrentPage > 1) {
+    loadMushafPage(mushafCurrentPage - 1);
+  }
+});
+
+$("mushaf-next").addEventListener("click", () => {
+  if (mushafCurrentPage < 604) {
+    loadMushafPage(mushafCurrentPage + 1);
+  }
+});
+
+// Membuka halaman tertentu
+$("mushaf-go").addEventListener("click", () => {
+  const page = Number($("mushaf-page-input").value);
+
+  if (page >= 1 && page <= 604) {
+    loadMushafPage(page);
+  }
+});
 // Jalankan aplikasi
 loadSurahs();
