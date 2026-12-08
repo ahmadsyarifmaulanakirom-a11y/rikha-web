@@ -23,3 +23,28 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #b8af9c;
 }
+/* WARNA TAJWID HAQU */
+
+#mushaf-content rule {
+  font: inherit;
+}
+
+#mushaf-content .ham_wasl {
+  color: #AAAAAA;
+}
+
+#mushaf-content .laam_shamsiyah {
+  color: #C00000;
+}
+
+#mushaf-content .madda_normal {
+  color: #008000;
+}
+
+#mushaf-content .madda_permissible {
+  color: #0000FF;
+}
+
+#mushaf-content .custom-alef-maksora {
+  color: #800080;
+}
