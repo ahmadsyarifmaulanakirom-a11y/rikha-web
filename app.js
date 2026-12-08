@@ -2,9 +2,12 @@
 // ==========================================
 // HAQU - HIMMAH QUR'ANI
 // Quran data: AlQuran Cloud API
+// Tafsir data: spa5k/tafsir_api
 // ==========================================
 
 const API = "https://api.alquran.cloud/v1";
+const TAFSIR_API =
+  "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir";
 
 const state = {
   surahs: [],
@@ -21,7 +24,19 @@ const surahListEl = $("surah-list");
 const searchInputEl = $("surah-search");
 const ayahJumpSelectEl = $("ayah-jump-select");
 
-// Ambil data dari API
+// Daftar enam kitab tafsir berbahasa Arab
+const tafsirEditions = {
+  "ar-tafsir-ibn-kathir": "تفسير ابن كثير",
+  "ar-tafsir-al-tabari": "تفسير الطبري",
+  "ar-tafseer-al-qurtubi": "تفسير القرطبي",
+  "ar-tafsir-al-baghawi": "تفسير البغوي",
+  "ar-tafseer-al-saddi": "تفسير السعدي",
+  "ar-tafsir-al-jalalayn": "تفسير الجلالين"
+};
+
+let tafsirRequestNumber = 0;
+
+// Mengambil data Quran
 async function fetchAPI(url) {
   const response = await fetch(url);
 
@@ -36,6 +51,52 @@ async function fetchAPI(url) {
   }
 
   return result.data;
+}
+
+// Mengambil teks tafsir
+async function loadTafsir() {
+  const select = $("tafsir-select");
+  const title = $("tafsir-book-title");
+  const text = $("tafsir-text");
+
+  if (!select || !title || !text) return;
+
+  const edition = select.value;
+  const bookName =
+    tafsirEditions[edition] || select.options[select.selectedIndex].text;
+
+  title.textContent = bookName;
+  text.textContent = "جاري تحميل التفسير...";
+
+  const requestNumber = ++tafsirRequestNumber;
+
+  try {
+    const url =
+      `${TAFSIR_API}/${edition}/${state.selectedSurah}/${state.currentAyah}.json`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Tafsir tidak tersedia untuk ayat ini.");
+    }
+
+    const result = await response.json();
+
+    if (requestNumber !== tafsirRequestNumber) return;
+
+    if (!result.text) {
+      throw new Error("Teks tafsir belum tersedia.");
+    }
+
+    text.textContent = result.text;
+  } catch (error) {
+    if (requestNumber !== tafsirRequestNumber) return;
+
+    text.textContent =
+      "عذراً، لم يتوفر نص التفسير لهذه الآية حالياً.";
+
+    console.error("Tafsir error:", error);
+  }
 }
 
 // Memuat seluruh 114 surah
@@ -69,7 +130,6 @@ function renderSurahList(filterText = "") {
 
   filtered.forEach((surah) => {
     const active = surah.number === state.selectedSurah;
-
     const button = document.createElement("button");
 
     button.className =
@@ -205,6 +265,9 @@ function renderAyah() {
   $("prev-ayah").disabled = state.currentAyah <= 1;
   $("next-ayah").disabled =
     state.currentAyah >= state.ayahs.length;
+
+  // Muat tafsir sesuai ayat yang sedang dibuka
+  loadTafsir();
 }
 
 // Pencarian surah
@@ -248,10 +311,9 @@ $("font-dec").addEventListener("click", () => {
   $("ayah-main-text").style.fontSize = `${state.fontSize}px`;
 });
 
-// Pilihan tafsir: belum terhubung ke sumber kitab
-$("tafsir-select").addEventListener("change", (event) => {
-  state.tafsirBook = event.target.value;
-  $("tafsir-book-title").textContent = state.tafsirBook;
+// Pilihan kitab tafsir
+$("tafsir-select").addEventListener("change", () => {
+  loadTafsir();
 });
 
 // Toggle panduan tajwid
@@ -260,8 +322,7 @@ $("tajweed-toggle").addEventListener("change", (event) => {
     event.target.checked ? "1" : "0.35";
 });
 
-// Pilihan qiraat belum mengubah teks bacaan.
-// Jangan menganggap pilihan ini sebagai validasi riwayat.
+// Pilihan qiraat
 $("riwayah-select").addEventListener("change", (event) => {
   console.info(
     "Pilihan riwayat:", event.target.value,
