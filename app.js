@@ -378,9 +378,9 @@ result.data.words.forEach(word => {
     .replace(/<rule class=([a-zA-Z0-9_-]+)>/g, '<span class="$1">')
     .replace(/<\/rule>/g, '</span>');
 
-  if (word.char_type_name === "end") {
-    text = `۞`;
-  }
+ if (word.char_type_name === "end") {
+  text = `<span class="ayah-number">${word.text_uthmani}</span>`;
+}
 
   lines[word.line_number].push(text);
 });
