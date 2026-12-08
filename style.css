@@ -1,4 +1,22 @@
-body {
+/* TAMPILAN HALAMAN MUSHAF MADINAH */
+
+#mushaf-content {
+  background-color: #fffdf5;
+  border: 2px solid #c9b98b;
+  border-radius: 8px;
+  padding: 28px 22px;
+  min-height: 700px;
+  direction: rtl;
+  text-align: center;
+  box-shadow: inset 0 0 12px rgba(120, 95, 45, 0.08);
+}
+
+#mushaf-content > div {
+  min-height: 38px;
+  margin-bottom: 8px;
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(201, 185, 139, 0.15);
+}body {
   font-family: 'IBM Plex Sans Arabic', sans-serif;
 }
 
