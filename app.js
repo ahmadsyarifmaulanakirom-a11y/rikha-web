@@ -355,6 +355,10 @@ async function loadMushafPage(page = 1) {
     }
 
     console.log("Data Mushaf:", result.data);
+    console.log(
+  "Penanda akhir ayat:",
+  result.data.words.filter(word => word.char_type_name === "end")
+);
 
     mushafCurrentPage = page;
 
