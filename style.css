@@ -145,3 +145,55 @@
 #mushaf-content > div {
   border-bottom: 1px dotted #d8c797;
 }
+
+/* BINGKAI MUSHAF BIRU */
+
+#mushaf-content {
+  position: relative;
+  max-width: 850px;
+  min-height: 700px;
+  margin: 25px auto;
+  padding: 75px 55px;
+  background-color: #fffdf4;
+  border: 6px double #168bb5;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 0 5px #d8c58c,
+    inset 0 0 0 9px #168bb5,
+    0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* Bingkai oval bagian dalam */
+
+#mushaf-content::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 4px double #168bb5;
+  border-radius: 48% / 18%;
+  pointer-events: none;
+}
+
+/* Ornamen bagian bawah */
+
+#mushaf-content::after {
+  content: "۞ ❁ ۞";
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  color: #168bb5;
+  font-size: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Posisi tulisan Arab */
+
+#mushaf-content > div {
+  position: relative;
+  z-index: 1;
+  text-align: justify;
+  text-align-last: center;
+  direction: rtl;
+}
