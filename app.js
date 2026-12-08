@@ -370,9 +370,15 @@ result.data.words.forEach(word => {
     lines[word.line_number] = [];
   }
 
-  lines[word.line_number].push(
-    word.text_uthmani_tajweed
-  );
+  let text = word.text_uthmani_tajweed
+    .replace(/<rule class=([a-zA-Z0-9_-]+)>/g, '<span class="$1">')
+    .replace(/<\/rule>/g, '</span>');
+
+  if (word.char_type_name === "end") {
+    text = `۞`;
+  }
+
+  lines[word.line_number].push(text);
 });
 
 container.innerHTML = Object.keys(lines)
