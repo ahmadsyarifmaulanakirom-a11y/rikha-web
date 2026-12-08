@@ -78,3 +78,53 @@
   line-height: 2.4 !important;
   text-align: center !important;
 }
+
+/* ORNAMEN MUSHAF HAQU */
+
+#mushaf-content {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 65px 35px;
+  border: 5px double #b89b55;
+  border-radius: 14px;
+  outline: 1px solid #d8c797;
+  outline-offset: 5px;
+  background: #fffdf5;
+  text-align: center;
+}
+
+/* Ornamen bagian atas */
+#mushaf-content::before {
+  content: "۞  ❁  ۞";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  color: #b89b55;
+  font-size: 25px;
+  text-align: center;
+}
+
+/* Ornamen bagian bawah */
+#mushaf-content::after {
+  content: "۞  ❁  ۞";
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  color: #b89b55;
+  font-size: 25px;
+  text-align: center;
+}
+
+/* Perataan baris ayat */
+#mushaf-content > div {
+  width: 100%;
+  text-align: justify;
+  text-align-last: center;
+  direction: rtl;
+  line-height: 2.5 !important;
+  margin-bottom: 10px;
+}
