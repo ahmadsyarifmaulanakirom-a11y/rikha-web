@@ -401,5 +401,32 @@ $("mushaf-go").addEventListener("click", () => {
     loadMushafPage(page);
   }
 });
+
+// Mengganti mode membaca
+$("mode-mushaf").addEventListener("click", () => {
+  $("mushaf-mode").classList.remove("hidden");
+
+  $("mode-mushaf").classList.add(
+    "bg-[#183a2d]", "text-white"
+  );
+
+  $("mode-ayat").classList.remove(
+    "bg-[#183a2d]", "text-white"
+  );
+
+  loadMushafPage(mushafCurrentPage);
+});
+
+$("mode-ayat").addEventListener("click", () => {
+  $("mushaf-mode").classList.add("hidden");
+
+  $("mode-ayat").classList.add(
+    "bg-[#183a2d]", "text-white"
+  );
+
+  $("mode-mushaf").classList.remove(
+    "bg-[#183a2d]", "text-white"
+  );
+});
 // Jalankan aplikasi
 loadSurahs();
